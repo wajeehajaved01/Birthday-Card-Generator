@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Birthday Card Generator | Create Magical Wishes 🎂</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Pacifico&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Floating balloons animation */
+        .balloon {
+            position: fixed;
+            bottom: -100px;
+            pointer-events: none;
+            animation: float 15s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(20deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-family: 'Pacifico', cursive;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+
+        .generator-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        /* Input Form Styles */
+        .input-section {
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255,255,255,0.5);
+            animation: slideInLeft 1s ease;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        label i {
+            margin-right: 8px;
+            color: #764ba2;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 1em;
+            font-family: 'Quicksand', sans-serif;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.2);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            flex: 1;
+            min-width: 80px;
+        }
+
+        .radio-option input[type="radio"] {
+            display: none;
+        }
+
+        .radio-option label {
+            display: block;
+            text-align: center;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 12px;
+            cursor: pointer;
+            margin: 0;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .radio-option input[type="radio"]:checked + label {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Card Preview Section */
+        .preview-section {
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px;
+            animation: slideInRight 1s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .birthday-card {
+            background: linear-gradient(135deg, #f6d5f7 0%, #fbe9d7 100%);
+            border-radius: 40px;
+            padding: 40px 25px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 5px solid white;
+            transition: all 0.5s ease;
+        }
+
+        .card-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255,255,255,0.3) 5%, transparent 5%),
+                radial-gradient(circle at 90% 80%, rgba(255,255,255,0.3) 8%, transparent 8%),
+                radial-gradient(circle at 30% 70%, rgba(255,200,200,0.2) 10%, transparent 10%),
+                radial-gradient(circle at 70% 30%, rgba(200,255,200,0.2) 15%, transparent 15%);
+            background-size: 200px 200px;
+            pointer-events: none;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ffd700;
+            opacity: 0.6;
+            animation: confetti 5s ease-in-out infinite;
+        }
+
+        @keyframes confetti {
+            0% { transform: translateY(-100%) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(1000%) rotate(720deg); opacity: 0; }
+        }
+
+        .card-header {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-header h2 {
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 10px;
+            font-family: 'Pacifico', cursive;
+            word-wrap: break-word;
+        }
+
+        .age-badge {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 1.3em;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255,107,107,0.4);
+        }
+
+        .card-body {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .personality-tag {
+            background: rgba(255,255,255,0.5);
+            padding: 8px 15px;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 10px 0;
+            font-weight: 600;
+            color: #555;
+            border: 2px dashed #764ba2;
+        }
+
+        .message {
+            font-size: 1.2em;
+            line-height: 1.6;
+            color: #444;
+            padding: 20px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 30px;
+            margin: 20px 0;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            border: 2px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .emoji-badge {
+            font-size: 2em;
+            filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.2));
+        }
+
+        .wish-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+        }
+
+        .wish-button:hover {
+            transform: scale(1.1);
+        }
+
+        .default-message {
+            text-align: center;
+            color: #999;
+            font-size: 1.2em;
+            padding: 50px 20px;
+        }
+
+        .reset-btn {
+            background: #f0f0f0;
+            color: #666;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+        }
+
+        .reset-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .deploy-info {
+            text-align: center;
+            margin-top: 40px;
+            color: white;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
+
+        .deploy-info a {
+            color: #ffd700;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .deploy-info a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Balloons -->
+    <div id="balloons-container"></div>
+
+    <div class="container">
+        <h1>🎈 Birthday Card Generator 🎈</h1>
+        <div class="subtitle">✨ Create a magical birthday wish in seconds! ✨</div>
+
+        <div class="generator-wrapper">
+            <!-- Input Form -->
+            <div class="input-section">
+                <div class="form-group">
+                    <label><i>🎂</i> Birthday Person's Name</label>
+                    <input type="text" id="name" placeholder="e.g., Sarah Johnson" maxlength="50">
+                </div>
+
+                <div class="form-group">
+                    <label><i>📅</i> Age</label>
+                    <input type="number" id="age" min="0" max="120" placeholder="e.g., 25">
+                </div>
+
+                <div class="form-group">
+                    <label><i>🌟</i> Personality Type</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="personality" id="funny" value="funny">
+                            <label for="funny">😂 Funny</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="personality" id="caring" value="caring">
+                            <label for="caring">💝 Caring</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="personality" id="adventurous" value="adventurous">
+                            <label for="adventurous">🚀 Adventurous</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="personality" id="creative" value="creative">
+                            <label for="creative">🎨 Creative</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i>💫</i> Favorite Hobby/Interest</label>
+                    <select id="hobby">
+                        <option value="">Select a hobby...</option>
+                        <option value="reading">📚 Reading</option>
+                        <option value="music">🎵 Music</option>
+                        <option value="sports">⚽ Sports</option>
+                        <option value="gaming">🎮 Gaming</option>
+                        <option value="cooking">🍳 Cooking</option>
+                        <option value="art">🎨 Art</option>
+                        <option value="travel">✈️ Travel</option>
+                        <option value="dancing">💃 Dancing</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i>💭</i> Special Message or Inside Joke</label>
+                    <textarea id="specialMessage" rows="3" placeholder="Write something special... (optional)" maxlength="100"></textarea>
+                </div>
+
+                <button class="generate-btn" onclick="generateCard()">
+                    🎉 Generate Birthday Card 🎉
+                </button>
+                <button class="reset-btn" onclick="resetForm()">
+                    🔄 Reset Form
+                </button>
+            </div>
+
+            <!-- Card Preview -->
+            <div class="preview-section">
+                <div class="birthday-card" id="birthdayCard">
+                    <div class="card-pattern"></div>
+                    <div class="default-message" id="defaultMessage">
+                        🎂<br>
+                        Fill in the details<br>
+                        and click generate!<br>
+                        🎈
+                    </div>
+                    <div id="generatedCard" style="display: none;">
+                        <div class="card-header">
+                            <h2 id="displayName">Happy Birthday!</h2>
+                            <div class="age-badge" id="displayAge"></div>
+                        </div>
+                        <div class="card-body">
+                            <div class="personality-tag" id="displayPersonality"></div>
+                            <div class="message" id="displayMessage"></div>
+                        </div>
+                        <div class="card-footer">
+                            <span class="emoji-badge" id="leftEmoji">🎉</span>
+                            <button class="wish-button" onclick="celebrate()">🎁 Make a Wish!</button>
+                            <span class="emoji-badge" id="rightEmoji">🎂</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+ 
+    </div>
+
+    <script>
+        // Create floating balloons
+        function createBalloons() {
+            const container = document.getElementById('balloons-container');
+            const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#ff9ff6', '#feca57', '#ff6b9d'];
+            
+            for (let i = 0; i < 15; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.left = Math.random() * 100 + '%';
+                balloon.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                balloon.style.animationDelay = Math.random() * 10 + 's';
+                balloon.innerHTML = getRandomBalloon(colors[Math.floor(Math.random() * colors.length)]);
+                container.appendChild(balloon);
+            }
+        }
+
+        function getRandomBalloon(color) {
+            const balloons = ['🎈', '🎊', '🎉', '🎂', '🎁', '✨', '💫'];
+            return balloons[Math.floor(Math.random() * balloons.length)];
+        }
+
+        // Generate birthday card
+        function generateCard() {
+            const name = document.getElementById('name').value.trim();
+            const age = document.getElementById('age').value;
+            const personality = document.querySelector('input[name="personality"]:checked');
+            const hobby = document.getElementById('hobby').value;
+            const specialMessage = document.getElementById('specialMessage').value.trim();
+
+            // Validate required fields
+            if (!name || !age || !personality || !hobby) {
+                alert('🎈 Please fill in all fields except the optional message! 🎈');
+                return;
+            }
+
+            // Hide default message and show card
+            document.getElementById('defaultMessage').style.display = 'none';
+            document.getElementById('generatedCard').style.display = 'block';
+
+            // Set basic info
+            document.getElementById('displayName').textContent = name + '!';
+            document.getElementById('displayAge').textContent = age + ' years young!';
+
+            // Set personality tag
+            const personalityMap = {
+                'funny': '😂 Funny & Witty',
+                'caring': '💝 Caring Soul',
+                'adventurous': '🚀 Adventure Seeker',
+                'creative': '🎨 Creative Genius'
+            };
+            document.getElementById('displayPersonality').textContent = personalityMap[personality.value];
+
+            // Generate message based on personality and hobby
+            let message = generateMessage(name, age, personality.value, hobby);
+            
+            // Add special message if provided
+            if (specialMessage) {
+                message += ' ✨ P.S. ' + specialMessage;
+            }
+            
+            document.getElementById('displayMessage').textContent = message;
+
+            // Set emojis based on hobby
+            setEmojis(hobby);
+
+            // Add confetti effect
+            createConfetti();
+        }
+
+        function generateMessage(name, age, personality, hobby) {
+            const messages = {
+                funny: {
+                    reading: `Happy Birthday ${name}! You're not getting older, you're just becoming a classic! Like a book that gets better with each read. Time to add another chapter to your amazing story! 📖`,
+                    music: `Hey ${name}! Another year older, but your playlist keeps getting better! Hope your birthday hits all the right notes! Turn it up! 🎵`,
+                    sports: `${name} just scored another year! You're aging like fine wine, or should I say, like a championship-winning team! Game on! ⚽`,
+                    gaming: `Level ${age} unlocked, ${name}! You've completed another trip around the sun. Time to celebrate - no save points needed! 🎮`,
+                    cooking: `${name}, you're the secret ingredient to everyone's happiness! Another year, another reason to celebrate with cake! 🍳`,
+                    art: `Happy Birthday ${name}! You're a masterpiece in progress, and this year's colors are looking beautiful! Keep creating! 🎨`,
+                    travel: `Bon voyage to another year, ${name}! Your journey through life keeps getting more exciting. Next stop: Birthday paradise! ✈️`,
+                    dancing: `${name}, you've got the moves like another year! Keep dancing through life - you're doing it perfectly! 💃`
+                },
+                caring: {
+                    reading: `Dear ${name}, your kindness writes the most beautiful stories in people's hearts. May your birthday be as wonderful as you are! 📚`,
+                    music: `${name}, you're the melody that makes life harmonious. Wishing you a day filled with love and beautiful moments! 🎵`,
+                    sports: `You're the true MVP of hearts, ${name}! Your caring nature is the real victory. Have a blessed birthday! ⚽`,
+                    gaming: `${name}, you've won at life by being such a wonderful person. Enjoy your special day to the fullest! 🎮`,
+                    cooking: `${name}, you warm hearts like a cozy kitchen. Hope your birthday is sweet and wonderful! 🍳`,
+                    art: `Your compassion paints the world with beauty, ${name}. May your birthday be your masterpiece! 🎨`,
+                    travel: `${name}, your caring heart travels far and touches many lives. Wishing you a journey of joy today! ✈️`,
+                    dancing: `${name}, you dance through life with grace and kindness. Keep spreading that beautiful energy! 💃`
+                },
+                adventurous: {
+                    reading: `Ready for your next adventure, ${name}? Life with you is the best story ever! Happy Birthday to an incredible soul! 📚`,
+                    music: `${name}, your life is the most exciting melody! May your birthday be an unforgettable beat drop! 🎵`,
+                    sports: `Another year, another victory lap, ${name}! Keep conquering life's challenges with that amazing spirit! ⚽`,
+                    gaming: `New quest unlocked, ${name}! Your birthday is the ultimate power-up. Go explore the celebration! 🎮`,
+                    cooking: `${name}, you spice up life like no other! Here's to another year of flavor-packed adventures! 🍳`,
+                    art: `Your life is a bold masterpiece, ${name}! Keep painting outside the lines and inspiring us all! 🎨`,
+                    travel: `The world is better with you exploring it, ${name}! May your birthday be your next great destination! ✈️`,
+                    dancing: `${name}, you lead life's dance with such adventure! Keep moving to your own rhythm! 💃`
+                },
+                creative: {
+                    reading: `${name}, you write your own story in the most beautiful way! May this chapter be your best one yet! 📚`,
+                    music: `You compose life's most beautiful melodies, ${name}! Keep making beautiful music! 🎵`,
+                    sports: `${name}, you play life's game with unique flair and creativity. Keep being extraordinary! ⚽`,
+                    gaming: `You design the best life strategies, ${name}! Happy Birthday to a true creative mind! 🎮`,
+                    cooking: `${name}, you mix life's ingredients perfectly. Here's to another year of your special recipe! 🍳`,
+                    art: `The world is your canvas, ${name}! Keep creating beauty wherever you go! 🎨`,
+                    travel: `${name}, your path through life is a work of art. Wishing you beautiful journeys ahead! ✈️`,
+                    dancing: `${name}, your moves are pure poetry in motion! Keep dancing to your creative beat! 💃`
+                }
+            };
+
+            return messages[personality]?.[hobby] || 
+                   `Happy Birthday ${name}! Wishing you a fantastic day filled with joy and laughter! You're ${age} years young and absolutely amazing! 🎉`;
+        }
+
+        function setEmojis(hobby) {
+            const emojiMap = {
+                reading: ['📚', '📖'],
+                music: ['🎵', '🎸'],
+                sports: ['⚽', '🏆'],
+                gaming: ['🎮', '👾'],
+                cooking: ['🍳', '🍰'],
+                art: ['🎨', '🖌️'],
+                travel: ['✈️', '🗺️'],
+                dancing: ['💃', '🕺']
+            };
+
+            if (emojiMap[hobby]) {
+                document.getElementById('leftEmoji').textContent = emojiMap[hobby][0];
+                document.getElementById('rightEmoji').textContent = emojiMap[hobby][1];
+            }
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    document.querySelector('.birthday-card').appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 50);
+            }
+        }
+
+        function celebrate() {
+            alert('🎉✨ HAPPY BIRTHDAY! ✨🎉\n\nMake a wish and blow out the candles! 🎂');
+            createConfetti();
+        }
+
+        function resetForm() {
+            document.getElementById('name').value = '';
+            document.getElementById('age').value = '';
+            document.querySelectorAll('input[name="personality"]').forEach(radio => radio.checked = false);
+            document.getElementById('hobby').value = '';
+            document.getElementById('specialMessage').value = '';
+            
+            document.getElementById('defaultMessage').style.display = 'block';
+            document.getElementById('generatedCard').style.display = 'none';
+        }
+
+       
+
+        // Initialize balloons
+        createBalloons();
+
+        // Add some random confetti on page load
+        window.onload = function() {
+            setTimeout(createConfetti, 500);
+        };
+    </script>
+</body>
+</html>
